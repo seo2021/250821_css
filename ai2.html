@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- HTML5 문서 유형을 선언합니다. 웹 브라우저가 이 문서를 HTML5 표준에 맞춰 해석하도록 합니다. -->
+<html lang="ko">
+  <!-- 웹 페이지의 시작을 알리며, 주 사용 언어가 한국어(ko)임을 명시합니다. 검색 엔진 최적화(SEO)와 접근성에 도움을 줍니다. -->
+
+  <head>
+    <!-- 문서의 메타데이터를 담는 영역입니다. 제목, 인코딩, 스타일시트, 스크립트 등이 포함됩니다. -->
+    <meta charset="UTF-8" />
+    <!-- 문자 인코딩을 UTF-8로 설정합니다. 한글을 포함한 전 세계 대부분의 문자를 깨짐 없이 표시하기 위해 필수적입니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 뷰포트 설정을 통해 디바이스의 화면 너비에 맞게 페이지 크기를 조정하고, 초기 확대/축소 비율을 1로 설정합니다. 반응형 웹 디자인의 핵심 요소입니다. -->
+    <title>우리들의 새로운 가족</title>
+    <!-- 브라우저 탭에 표시될 웹 페이지의 제목입니다. -->
+
+    <!-- Bootstrap CSS CDN -->
+    <!-- Bootstrap 5 프레임워크의 CSS 파일을 CDN(Content Delivery Network)을 통해 불러옵니다. 미리 디자인된 다양한 컴포넌트와 스타일, 반응형 그리드 시스템을 사용할 수 있게 해줍니다. -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts: Noto Sans KR -->
+    <!-- 한국어 웹에서 가장 널리 사용되는 'Noto Sans KR' 폰트를 구글 폰트 API를 통해 불러옵니다. 가독성을 높여줍니다. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* 이 HTML 문서 내에서만 적용될 CSS 스타일을 정의합니다. */
+      body {
+        /* 전체 페이지의 기본 폰트를 'Noto Sans KR'로 설정하고, 없을 경우 기본 sans-serif 폰트를 사용합니다. */
+        font-family: "Noto Sans KR", sans-serif;
+      }
+
+      /* Hero 섹션 스타일 */
+      .hero-section {
+        /* 섹션의 높이를 화면 전체 높이(100vh)로 설정합니다. */
+        height: 100vh;
+        /* 배경 이미지를 설정합니다. */
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=2874&auto=format&fit=crop")
+            no-repeat center center;
+        /* 배경 이미지가 잘리지 않고 전체 영역을 덮도록 설정합니다. */
+        background-size: cover;
+        /* Flexbox 레이아웃을 적용합니다. */
+        display: flex;
+        /* Flexbox 아이템(내부 텍스트)을 수직 중앙에 정렬합니다. */
+        align-items: center;
+        /* Flexbox 아이템(내부 텍스트)을 수평 중앙에 정렬합니다. */
+        justify-content: center;
+        /* 텍스트 색상을 흰색으로 설정합니다. */
+        color: white;
+        /* 텍스트가 중앙에 오도록 정렬합니다. */
+        text-align: center;
+      }
+
+      /* 카드 호버 효과 */
+      .card:hover {
+        /* 마우스를 올렸을 때 카드의 크기를 1.05배 확대합니다. */
+        transform: scale(1.05);
+        /* 부드러운 전환 효과를 0.3초 동안 적용합니다. */
+        transition: transform 0.3s ease-in-out;
+        /* 그림자 효과를 주어 입체감을 더합니다. */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      /* 섹션 제목 스타일 */
+      .section-title {
+        /* 제목 아래에 여백을 줍니다. */
+        margin-bottom: 3rem;
+        /* 폰트 두께를 굵게 설정합니다. */
+        font-weight: 700;
+      }
+    </style>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon-16x16.png"
+    />
+    <link rel="manifest" href="./site.webmanifest" />
+  </head>
+
+  <body>
+    <!-- 웹 페이지에 실제로 표시되는 모든 콘텐츠를 담는 영역입니다. -->
+
+    <!-- 네비게이션 바 (Header) -->
+    <!-- <nav> 태그는 네비게이션 링크들을 담는 시맨틱 태그입니다. -->
+    <!-- navbar: Bootstrap 네비게이션 바의 기본 클래스입니다. -->
+    <!-- navbar-expand-lg: 화면이 large 사이즈(992px) 이상일 때 네비게이션 메뉴를 펼치고, 그 이하에서는 햄버거 메뉴로 접습니다. (반응형) -->
+    <!-- navbar-dark: 어두운 배경에 밝은 텍스트 색상을 사용하도록 설정합니다. -->
+    <!-- bg-dark: 배경색을 어둡게 설정하는 Bootstrap 유틸리티 클래스입니다. -->
+    <!-- fixed-top: 네비게이션 바를 화면 상단에 고정시킵니다. 스크롤해도 항상 보입니다. -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <!-- container-fluid: 네비게이션 바의 콘텐츠가 화면 너비 전체를 사용하도록 합니다. -->
+      <div class="container-fluid">
+        <!-- navbar-brand: 로고나 사이트 제목에 사용하는 클래스입니다. -->
+        <a class="navbar-brand" href="#">🐶 새로운 가족</a>
+        <!-- navbar-toggler: 햄버거 메뉴 버튼입니다. 작은 화면에서 메뉴를 토글하는 역할을 합니다. -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- collapse navbar-collapse: 작은 화면에서 숨겨질 메뉴 항목들을 감싸는 영역입니다. -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <!-- ms-auto: margin-start(left)를 auto로 설정하여 메뉴 항목들을 오른쪽으로 정렬합니다. (Flexbox 기반) -->
+          <ul class="navbar-nav ms-auto">
+            <!-- nav-item: 각 메뉴 항목을 감싸는 리스트 아이템입니다. -->
+            <li class="nav-item">
+              <!-- nav-link: 메뉴 링크 스타일을 적용합니다. -->
+              <a class="nav-link" href="#about">소개</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pets">새로운 가족들</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">입양 문의</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero 섹션 -->
+    <!-- 메인 페이지의 가장 상단에 위치하여 사이트의 정체성을 보여주는 큰 영역입니다. -->
+    <header class="hero-section">
+      <div>
+        <!-- display-3: Bootstrap의 제목 스타일 클래스로, 매우 큰 텍스트를 만듭니다. -->
+        <h1 class="display-3 fw-bold">우리와 함께할 가족을 찾아요</h1>
+        <!-- lead: 단락의 첫 문장이나 짧은 소개글에 사용하여 텍스트를 좀 더 강조하고 크게 만듭니다. -->
+        <p class="lead">
+          사지 말고 입양하세요. 당신의 따뜻한 마음이 한 생명을 구합니다.
+        </p>
+        <!-- btn, btn-primary, btn-lg: Bootstrap 버튼 스타일입니다. -->
+        <!-- btn-primary: 주된 행동을 나타내는 파란색 버튼입니다. -->
+        <!-- btn-lg: 큰 사이즈의 버튼입니다. -->
+        <a href="#pets" class="btn btn-primary btn-lg mt-3"
+          >입양 가능한 아이들 보기</a
+        >
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main>
+      <!-- 소개 섹션 -->
+      <!-- <section> 태그는 문서의 독립적인 구획을 나타냅니다. -->
+      <!-- id="about": 네비게이션 링크에서 이 섹션으로 바로 이동할 수 있도록 id를 부여합니다. -->
+      <!-- py-5: padding-top과 padding-bottom을 5rem으로 설정하는 Bootstrap 간격 유틸리티입니다. -->
+      <section id="about" class="py-5">
+        <!-- container: 콘텐츠를 중앙에 정렬하고 적절한 여백을 주는 반응형 컨테이너입니다. -->
+        <div class="container">
+          <!-- text-center: 텍스트를 중앙 정렬합니다. -->
+          <h2 class="text-center section-title">우리의 약속</h2>
+          <!-- row: Bootstrap 그리드 시스템의 행(row)입니다. Flexbox로 구현되어 있습니다. -->
+          <div class="row">
+            <!-- col-md-8: 중간 크기(md) 화면 이상에서는 12칸 중 8칸을 차지합니다. -->
+            <!-- mx-auto: margin-left와 margin-right를 auto로 설정하여 요소를 수평 중앙에 배치합니다. -->
+            <div class="col-md-8 mx-auto text-center">
+              <p class="lead">
+                저희는 모든 생명이 존중받는 세상을 꿈꿉니다. 유기동물에게 새로운
+                삶의 기회를 제공하고, 평생을 함께할 가족을 찾아주는 일에 최선을
+                다하고 있습니다. 모든 동물들은 건강 검진과 예방 접종을 마친
+                상태이며, 새로운 환경에 잘 적응할 수 있도록 사회화 훈련을 받고
+                있습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 반려동물 목록 섹션 -->
+      <section id="pets" class="py-5 bg-light">
+        <!-- bg-light: 배경색을 밝은 회색으로 설정합니다. -->
+        <div class="container">
+          <h2 class="text-center section-title">새로운 가족을 기다려요</h2>
+          <div class="row">
+            <!-- col-lg-4 col-md-6 mb-4: -->
+            <!-- col-lg-4: 큰 화면(lg)에서는 3개의 열(12/4=3)을 만듭니다. -->
+            <!-- col-md-6: 중간 화면(md)에서는 2개의 열(12/6=2)을 만듭니다. -->
+            <!-- 작은 화면에서는 자동으로 1개의 열이 되어 수직으로 쌓입니다. (반응형) -->
+            <!-- mb-4: margin-bottom을 4rem으로 설정하여 카드 사이에 수직 간격을 줍니다. -->
+            <div class="col-lg-4 col-md-6 mb-4">
+              <!-- card: Bootstrap의 카드 컴포넌트입니다. 이미지, 텍스트, 버튼 등을 담는 컨테이너입니다. -->
+              <div class="card h-100">
+                <!-- h-100: 카드의 높이를 행(row) 내에서 가장 큰 카드에 맞추도록 100%로 설정합니다. -->
+                <!-- card-img-top: 이미지를 카드의 상단에 맞게 표시합니다. -->
+                <img
+                  src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=2080&auto=format&fit=crop"
+                  class="card-img-top"
+                  alt="고양이 나비"
+                />
+                <!-- card-body: 카드의 텍스트 콘텐츠 영역입니다. -->
+                <div class="card-body d-flex flex-column">
+                  <!-- d-flex flex-column: 내부 요소들을 Flexbox 수직 방향으로 정렬합니다. 버튼을 항상 하단에 고정시키기 위함입니다. -->
+                  <h5 class="card-title">나비</h5>
+                  <p class="card-text">
+                    애교 많고 사람을 좋아하는 2살 암컷 고양이입니다. 조용한
+                    환경을 선호해요.
+                  </p>
+                  <!-- mt-auto: margin-top을 auto로 설정하여 버튼을 카드 하단으로 밀어냅니다. -->
+                  <a href="#" class="btn btn-outline-primary mt-auto"
+                    >입양 문의하기</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="card h-100">
+                <img
+                  src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?q=80&w=2832&auto=format&fit=crop"
+                  class="card-img-top"
+                  alt="강아지 보리"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">보리</h5>
+                  <p class="card-text">
+                    활발하고 똑똑한 1살 수컷 믹스견입니다. 산책과 공놀이를 정말
+                    좋아해요!
+                  </p>
+                  <a href="#" class="btn btn-outline-primary mt-auto"
+                    >입양 문의하기</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="card h-100">
+                <img
+                  src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2565&auto=format&fit=crop"
+                  class="card-img-top"
+                  alt="고양이 멍"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">멍이</h5>
+                  <p class="card-text">
+                    겁이 조금 있지만 금방 마음을 여는 3살 수컷 고양이입니다.
+                    다른 고양이와도 잘 지내요.
+                  </p>
+                  <a href="#" class="btn btn-outline-primary mt-auto"
+                    >입양 문의하기</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 문의 섹션 -->
+      <section id="contact" class="py-5">
+        <div class="container">
+          <h2 class="text-center section-title">입양 절차 및 문의</h2>
+          <div class="col-md-8 mx-auto text-center">
+            <p class="lead">
+              입양을 원하시는 분은 아래 연락처로 먼저 상담 예약을 잡아주세요.
+              담당자와의 충분한 상담을 통해 입양 절차가 진행됩니다. 소중한
+              생명을 위한 결정인 만큼 신중하게 생각하고 연락주시길 바랍니다.
+            </p>
+            <!-- btn, btn-success: 초록색 계열의 성공 버튼입니다. -->
+            <a href="tel:010-1234-5678" class="btn btn-success btn-lg mt-3"
+              >전화로 문의하기</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <!-- <footer> 태그는 페이지의 바닥글을 정의하는 시맨틱 태그입니다. -->
+    <footer class="bg-dark text-white text-center py-4">
+      <!-- py-4: padding-top과 padding-bottom을 4rem으로 설정합니다. -->
+      <div class="container">
+        <!-- &copy;는 저작권 기호(©)를 나타내는 HTML 엔티티입니다. -->
+        <p class="mb-0">
+          &copy; 2025 우리들의 새로운 가족. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <!-- Bootstrap의 동적인 기능(네비게이션 바 토글, 드롭다운 등)을 사용하기 위해 필요한 JavaScript 파일을 불러옵니다. -->
+    <!-- body 태그가 닫히기 직전에 위치시켜 페이지 로딩 속도를 향상시킵니다. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
